@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#0B0B1A"
+    android:padding="16dp">
+    <TextView android:id="@+id/tvFlashStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Senter Mati" android:textColor="#FFFFFF" android:textSize="20sp" />
+    <Button android:id="@+id/btnFlash" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nyalakan Senter" android:layout_marginTop="16dp" />
+    <Button android:id="@+id/btnToggle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Toggle" android:visibility="gone" />
+    <Button android:id="@+id/btnToggleFlash" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Toggle" android:visibility="gone" />
+</LinearLayout>
