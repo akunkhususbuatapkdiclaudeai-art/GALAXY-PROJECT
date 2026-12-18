@@ -1,216 +1,87 @@
-package com.galaxy.project
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212"
+    android:padding="16dp">
 
-import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
-import com.galaxy.project.databinding.ActivityCalculatorBinding
-import java.util.Locale
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
 
-class CalculatorActivity : AppCompatActivity() {
+        <ImageButton
+            android:id="@+id/btnBackToolbar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert"
+            android:contentDescription="Kembali" />
 
-    private lateinit var binding: ActivityCalculatorBinding
-    private val expressionBuilder = StringBuilder()
-    private var openParenCount = 0
+        <TextView
+            android:id="@+id/tvToolbarTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Kalkulator"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        binding = ActivityCalculatorBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+    <TextView
+        android:id="@+id/tvCalcExpression"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="end"
+        android:text=""
+        android:textColor="#FFFFFF"
+        android:textSize="28sp" />
 
-        binding.tvToolbarTitle.text = "Kalkulator"
-        binding.btnBackToolbar.setOnClickListener { finish() }
+    <TextView
+        android:id="@+id/tvCalcResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:text="0"
+        android:textColor="#4CAF50"
+        android:textSize="36sp"
+        android:textStyle="bold" />
 
-        HistoryManager.logActivity(this, "Membuka Kalkulator")
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:columnCount="4"
+        android:rowCount="5">
 
-        setupButtons()
-        renderExpression()
-    }
+        <Button android:id="@+id/btnClear" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="C" />
+        <Button android:id="@+id/btnBackspace" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="⌫" />
+        <Button android:id="@+id/btnParen" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="()" />
+        <Button android:id="@+id/btnDivide" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="÷" />
 
-    private fun setupButtons() {
-        val numberButtons = mapOf(
-            binding.btn0 to "0", binding.btn1 to "1", binding.btn2 to "2",
-            binding.btn3 to "3", binding.btn4 to "4", binding.btn5 to "5",
-            binding.btn6 to "6", binding.btn7 to "7", binding.btn8 to "8",
-            binding.btn9 to "9", binding.btnDot to "."
-        )
-        for ((button, value) in numberButtons) {
-            button.setOnClickListener { appendToExpression(value) }
-        }
+        <Button android:id="@+id/btn7" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="7" />
+        <Button android:id="@+id/btn8" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="8" />
+        <Button android:id="@+id/btn9" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="9" />
+        <Button android:id="@+id/btnMultiply" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="×" />
 
-        binding.btnPlus.setOnClickListener { appendToExpression("+") }
-        binding.btnMinus.setOnClickListener { appendToExpression("−") }
-        binding.btnMultiply.setOnClickListener { appendToExpression("×") }
-        binding.btnDivide.setOnClickListener { appendToExpression("÷") }
-        binding.btnPercent.setOnClickListener { appendToExpression("%") }
+        <Button android:id="@+id/btn4" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="4" />
+        <Button android:id="@+id/btn5" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="5" />
+        <Button android:id="@+id/btn6" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="6" />
+        <Button android:id="@+id/btnMinus" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="−" />
 
-        binding.btnParen.setOnClickListener {
-            if (openParenCount == 0 || (expressionBuilder.isNotEmpty() && isOperator(expressionBuilder.last()))) {
-                appendToExpression("(")
-                openParenCount++
-            } else if (openParenCount > 0) {
-                appendToExpression(")")
-                openParenCount--
-            } else {
-                appendToExpression("(")
-                openParenCount++
-            }
-        }
+        <Button android:id="@+id/btn1" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="1" />
+        <Button android:id="@+id/btn2" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="2" />
+        <Button android:id="@+id/btn3" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="3" />
+        <Button android:id="@+id/btnPlus" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="+" />
 
-        binding.btnClear.setOnClickListener {
-            expressionBuilder.clear()
-            openParenCount = 0
-            binding.tvCalcResult.text = "0"
-            renderExpression()
-        }
+        <Button android:id="@+id/btnPercent" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="%" />
+        <Button android:id="@+id/btn0" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="0" />
+        <Button android:id="@+id/btnDot" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="." />
+        <Button android:id="@+id/btnEquals" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="=" />
 
-        binding.btnBackspace.setOnClickListener {
-            if (expressionBuilder.isNotEmpty()) {
-                val removed = expressionBuilder.last()
-                if (removed == '(') openParenCount = (openParenCount - 1).coerceAtLeast(0)
-                if (removed == ')') openParenCount++
-                expressionBuilder.deleteCharAt(expressionBuilder.length - 1)
-                renderExpression()
-            }
-        }
+    </GridLayout>
 
-        binding.btnEquals.setOnClickListener {
-            calculateResult()
-        }
-    }
-
-    private fun isOperator(c: Char): Boolean {
-        return c == '+' || c == '−' || c == '×' || c == '÷' || c == '%'
-    }
-
-    private fun appendToExpression(value: String) {
-        if (value != "(" && value != ")" && isOperator(value[0]) && expressionBuilder.isNotEmpty()
-            && isOperator(expressionBuilder.last())
-        ) {
-            // Ganti operator terakhir, jangan menumpuk operator
-            expressionBuilder.deleteCharAt(expressionBuilder.length - 1)
-        }
-        expressionBuilder.append(value)
-        renderExpression()
-    }
-
-    private fun renderExpression() {
-        binding.tvCalcExpression.text = expressionBuilder.toString()
-    }
-
-    private fun calculateResult() {
-        val rawExpression = expressionBuilder.toString()
-        if (rawExpression.isBlank()) return
-        try {
-            val normalized = rawExpression
-                .replace("×", "*")
-                .replace("÷", "/")
-                .replace("−", "-")
-            val parser = SimpleExpressionParser(normalized)
-            val result = parser.parse()
-
-            val displayResult = if (result == result.toLong().toDouble()) {
-                result.toLong().toString()
-            } else {
-                String.format(Locale.US, "%.6f", result).trimEnd('0').trimEnd('.')
-            }
-            binding.tvCalcResult.text = displayResult
-            expressionBuilder.clear()
-            expressionBuilder.append(displayResult)
-            openParenCount = 0
-            renderExpression()
-        } catch (e: Exception) {
-            binding.tvCalcResult.text = "Error"
-        }
-    }
-
-    /**
-     * Parser ekspresi matematika sederhana yang mendukung + - * / ( ) dan %.
-     * Dibuat manual tanpa dependency eksternal agar kalkulator benar-benar menghitung.
-     */
-    private class SimpleExpressionParser(private val source: String) {
-        private var pos = 0
-
-        fun parse(): Double {
-            val result = parseExpression()
-            skipWhitespace()
-            if (pos < source.length) throw IllegalArgumentException("Ekspresi tidak valid")
-            return result
-        }
-
-        private fun parseExpression(): Double {
-            var value = parseTerm()
-            while (true) {
-                skipWhitespace()
-                if (peek() == '+') {
-                    pos++
-                    value += parseTerm()
-                } else if (peek() == '-') {
-                    pos++
-                    value -= parseTerm()
-                } else break
-            }
-            return value
-        }
-
-        private fun parseTerm(): Double {
-            var value = parseFactor()
-            while (true) {
-                skipWhitespace()
-                if (peek() == '*') {
-                    pos++
-                    value *= parseFactor()
-                } else if (peek() == '/') {
-                    pos++
-                    val divisor = parseFactor()
-                    if (divisor == 0.0) throw ArithmeticException("Pembagian dengan nol")
-                    value /= divisor
-                } else if (peek() == '%') {
-                    pos++
-                    value /= 100.0
-                } else break
-            }
-            return value
-        }
-
-        private fun parseFactor(): Double {
-            skipWhitespace()
-            if (peek() == '-') {
-                pos++
-                return -parseFactor()
-            }
-            if (peek() == '+') {
-                pos++
-                return parseFactor()
-            }
-            if (peek() == '(') {
-                pos++
-                val value = parseExpression()
-                skipWhitespace()
-                if (peek() == ')') pos++
-                return applyTrailingPercent(value)
-            }
-            val start = pos
-            while (pos < source.length && (source[pos].isDigit() || source[pos] == '.')) {
-                pos++
-            }
-            if (start == pos) throw IllegalArgumentException("Ekspresi tidak valid")
-            val number = source.substring(start, pos).toDouble()
-            return applyTrailingPercent(number)
-        }
-
-        private fun applyTrailingPercent(value: Double): Double {
-            skipWhitespace()
-            return if (peek() == '%') {
-                pos++
-                value / 100.0
-            } else {
-                value
-            }
-        }
-
-        private fun peek(): Char? = if (pos < source.length) source[pos] else null
-
-        private fun skipWhitespace() {
-            while (pos < source.length && source[pos] == ' ') pos++
-        }
-    }
-}
+</LinearLayout>
