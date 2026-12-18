@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/containerQuickMenu"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -8,28 +9,17 @@
     android:background="#1E1E32">
 
     <TextView
-        android:id="@+id/tvQuickIcon"
+        android:id="@+id/tvIconQuickMenu"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="28sp" />
 
     <TextView
-        android:id="@+id/tvIcon"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone" />
-
-    <TextView
-        android:id="@+id/tvQuickTitle"
+        android:id="@+id/tvTitleQuickMenu"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="#FFFFFF"
         android:textStyle="bold"
         android:paddingTop="8dp" />
 
-    <TextView
-        android:id="@+id/tvTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone" />
 </LinearLayout>
