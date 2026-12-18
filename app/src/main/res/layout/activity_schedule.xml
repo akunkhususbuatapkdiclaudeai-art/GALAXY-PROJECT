@@ -5,13 +5,36 @@
     android:orientation="vertical"
     android:background="#0B0B1A"
     android:padding="16dp">
-    <TextView android:id="@+id/tvNextPrayer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Jadwal Sholat" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" />
-    <TextView android:id="@+id/tvSholatTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:visibility="gone" />
-    <TextView android:id="@+id/tvSubuh" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Subuh: 04:30" android:textColor="#FFFFFF" android:paddingTop="16dp" />
-    <TextView android:id="@+id/tvDzuhur" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dzuhur: 11:50" android:textColor="#FFFFFF" />
-    <TextView android:id="@+id/tvAshar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ashar: 15:10" android:textColor="#FFFFFF" />
-    <TextView android:id="@+id/tvMaghrib" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Maghrib: 17:55" android:textColor="#FFFFFF" />
-    <TextView android:id="@+id/tvIsya" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Isya: 19:05" android:textColor="#FFFFFF" />
-    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvSchedule" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" />
-    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvSholat" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <ImageButton
+            android:id="@+id/btnBackToolbar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert"
+            android:contentDescription="Kembali" />
+
+        <TextView
+            android:id="@+id/tvToolbarTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Jadwal Sholat"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/containerSchedule"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="16dp" />
+
 </LinearLayout>
