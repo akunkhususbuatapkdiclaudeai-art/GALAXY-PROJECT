@@ -25,10 +25,10 @@ class BatteryActivity : AppCompatActivity() {
         binding = ActivityBatteryBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.tvToolbarTitle.text = "Batre Pengguna"
+        binding.tvToolbarTitle.text = "Baterai"
         binding.btnBackToolbar.setOnClickListener { finish() }
 
-        HistoryManager.logActivity(this, "Membuka Batre Pengguna")
+        HistoryManager.logActivity(this, "Membuka Baterai")
     }
 
     override fun onResume() {
@@ -50,7 +50,7 @@ class BatteryActivity : AppCompatActivity() {
         val percent = if (level >= 0 && scale > 0) (level * 100 / scale) else 0
 
         binding.tvBatteryPercent.text = "$percent%"
-        binding.progressBattery.progress = percent
+        binding.tvBatteryLevel.text = "Level Baterai: $level / $scale"
 
         val status = intent.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
         val statusText = when (status) {
@@ -60,13 +60,8 @@ class BatteryActivity : AppCompatActivity() {
             BatteryManager.BATTERY_STATUS_NOT_CHARGING -> "Tidak Mengisi"
             else -> "-"
         }
+        binding.tvChargingStatus.text = statusText
         binding.tvBatteryStatus.text = "Status: $statusText"
-
-        val temp = intent.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) / 10f
-        binding.tvBatterySuhu.text = "Suhu: $temp°C"
-
-        val voltage = intent.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0) / 1000f
-        binding.tvBatteryVolt.text = "Volt: $voltage V"
 
         val health = intent.getIntExtra(BatteryManager.EXTRA_HEALTH, -1)
         val healthText = when (health) {
@@ -79,13 +74,10 @@ class BatteryActivity : AppCompatActivity() {
         }
         binding.tvBatteryHealth.text = "Kesehatan: $healthText"
 
-        val plugged = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, -1)
-        val sourceText = when (plugged) {
-            BatteryManager.BATTERY_PLUGGED_AC -> "Charger AC"
-            BatteryManager.BATTERY_PLUGGED_USB -> "USB"
-            BatteryManager.BATTERY_PLUGGED_WIRELESS -> "Wireless"
-            else -> "Baterai"
-        }
-        binding.tvBatterySource.text = "Sumber: $sourceText"
+        val temp = intent.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) / 10f
+        binding.tvBatteryTemp.text = "Suhu: $temp°C"
+
+        val voltage = intent.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0) / 1000f
+        binding.tvBatteryVoltage.text = "Tegangan: $voltage V"
     }
 }
