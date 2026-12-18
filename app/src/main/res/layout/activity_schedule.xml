@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0B0B1A"
+    android:padding="16dp">
+    <TextView android:id="@+id/tvNextPrayer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Jadwal Sholat" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" />
+    <TextView android:id="@+id/tvSholatTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:visibility="gone" />
+    <TextView android:id="@+id/tvSubuh" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Subuh: 04:30" android:textColor="#FFFFFF" android:paddingTop="16dp" />
+    <TextView android:id="@+id/tvDzuhur" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dzuhur: 11:50" android:textColor="#FFFFFF" />
+    <TextView android:id="@+id/tvAshar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ashar: 15:10" android:textColor="#FFFFFF" />
+    <TextView android:id="@+id/tvMaghrib" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Maghrib: 17:55" android:textColor="#FFFFFF" />
+    <TextView android:id="@+id/tvIsya" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Isya: 19:05" android:textColor="#FFFFFF" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvSchedule" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvSholat" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+</LinearLayout>
