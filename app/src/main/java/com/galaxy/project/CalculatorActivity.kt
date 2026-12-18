@@ -8,7 +8,6 @@ class CalculatorActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityCalculatorBinding
     private var expression = ""
-    private var openParen = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,26 +35,22 @@ class CalculatorActivity : AppCompatActivity() {
         binding.btnDivide.setOnClickListener { append("÷") }
         binding.btnPercent.setOnClickListener { append("%") }
 
-        binding.btnParen.setOnClickListener {
-            if (openParen > 0 && (expression.lastOrNull()?.isDigit() == true || expression.endsWith(")"))) {
-                append(")")
-                openParen--
-            } else {
-                append("(")
-                openParen++
+        binding.btnPlusMinus.setOnClickListener {
+            if (expression.startsWith("-")) {
+                expression = expression.removePrefix("-")
+            } else if (expression.isNotEmpty()) {
+                expression = "-$expression"
             }
+            updateDisplay()
         }
 
         binding.btnClear.setOnClickListener {
             expression = ""
-            openParen = 0
             updateDisplay()
         }
 
         binding.btnBackspace.setOnClickListener {
             if (expression.isNotEmpty()) {
-                if (expression.endsWith("(")) openParen--
-                if (expression.endsWith(")")) openParen++
                 expression = expression.dropLast(1)
                 updateDisplay()
             }
@@ -64,10 +59,10 @@ class CalculatorActivity : AppCompatActivity() {
         binding.btnEquals.setOnClickListener {
             val result = evaluate(expression)
             if (result != null) {
-                binding.tvCalcResult.text = formatResult(result)
+                binding.tvResult.text = "= ${formatResult(result)}"
                 HistoryManager.logActivity(this, "Menghitung: $expression = ${formatResult(result)}")
             } else {
-                binding.tvCalcResult.text = "Error"
+                binding.tvResult.text = "Error"
             }
         }
     }
@@ -78,12 +73,76 @@ class CalculatorActivity : AppCompatActivity() {
     }
 
     private fun updateDisplay() {
-        binding.tvCalcExpression.text = expression
+        binding.tvDisplay.text = if (expression.isEmpty()) "0" else expression
         val result = evaluate(expression)
         if (result != null && expression.isNotEmpty()) {
-            binding.tvCalcResult.text = formatResult(result)
+            binding.tvResult.text = "= ${formatResult(result)}"
+        } else {
+            binding.tvResult.text = ""
         }
     }
 
     private fun formatResult(value: Double): String {
-        return if (value == value.toLong().toDouble()) value.toLong().to
+        return if (value == value.toLong().toDouble()) value.toLong().toString() else value.toString()
+    }
+
+    private fun evaluate(expr: String): Double? {
+        if (expr.isBlank()) return null
+        return try {
+            val clean = expr.replace("×", "*").replace("÷", "/")
+            val parser = Parser(clean)
+            val result = parser.parse()
+            if (parser.hasRemaining()) null else result
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private class Parser(private val s: String) {
+        var pos = 0
+        fun hasRemaining(): Boolean {
+            while (pos < s.length && s[pos] == ' ') pos++
+            return pos < s.length
+        }
+        fun parse(): Double = parseAdd()
+        private fun parseAdd(): Double {
+            var v = parseMul()
+            while (pos < s.length) {
+                when (s[pos]) {
+                    '+' -> { pos++; v += parseMul() }
+                    '-' -> { pos++; v -= parseMul() }
+                    else -> return v
+                }
+            }
+            return v
+        }
+        private fun parseMul(): Double {
+            var v = parseFactor()
+            while (pos < s.length) {
+                when (s[pos]) {
+                    '*' -> { pos++; v *= parseFactor() }
+                    '/' -> { pos++; v /= parseFactor() }
+                    '%' -> { pos++; v %= 100.0 }
+                    else -> return v
+                }
+            }
+            return v
+        }
+        private fun parseFactor(): Double {
+            if (pos < s.length && s[pos] == '(') {
+                pos++
+                val v = parseAdd()
+                if (pos < s.length && s[pos] == ')') pos++
+                return v
+            }
+            if (pos < s.length && s[pos] == '-') {
+                pos++
+                return -parseFactor()
+            }
+            val start = pos
+            while (pos < s.length && (s[pos].isDigit() || s[pos] == '.')) pos++
+            if (start == pos) throw IllegalArgumentException("Invalid")
+            return s.substring(start, pos).toDouble()
+        }
+    }
+}
