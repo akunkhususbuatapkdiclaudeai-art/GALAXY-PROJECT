@@ -1,15 +1,22 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:background="#0B0B1A"
-    android:padding="16dp">
-    <TextView android:id="@+id/tvBatteryLevel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0%" android:textColor="#FFFFFF" android:textSize="48sp" android:textStyle="bold" />
-    <TextView android:id="@+id/tvBatteryStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:paddingTop="12dp" />
-    <TextView android:id="@+id/tvBatteryHealth" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" />
-    <TextView android:id="@+id/tvBatteryTemp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" />
-    <TextView android:id="@+id/tvBatteryInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" />
-    <ProgressBar android:id="@+id/progressBattery" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:max="100" />
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical">
+
+    <ImageButton
+        android:id="@+id/btnBackToolbar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@android:drawable/ic_menu_revert"
+        android:contentDescription="Kembali" />
+
+    <TextView
+        android:id="@+id/tvToolbarTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold" />
 </LinearLayout>
