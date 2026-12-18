@@ -1,87 +1,89 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#121212"
-    android:padding="16dp">
+package com.galaxy.project
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import com.galaxy.project.databinding.ActivityCalculatorBinding
 
-        <ImageButton
-            android:id="@+id/btnBackToolbar"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/ic_menu_revert"
-            android:contentDescription="Kembali" />
+class CalculatorActivity : AppCompatActivity() {
 
-        <TextView
-            android:id="@+id/tvToolbarTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Kalkulator"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-    </LinearLayout>
+    private lateinit var binding: ActivityCalculatorBinding
+    private var expression = ""
+    private var openParen = 0
 
-    <TextView
-        android:id="@+id/tvCalcExpression"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:gravity="end"
-        android:text=""
-        android:textColor="#FFFFFF"
-        android:textSize="28sp" />
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityCalculatorBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-    <TextView
-        android:id="@+id/tvCalcResult"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="end"
-        android:text="0"
-        android:textColor="#4CAF50"
-        android:textSize="36sp"
-        android:textStyle="bold" />
+        binding.tvToolbarTitle.text = "Kalkulator"
+        binding.btnBackToolbar.setOnClickListener { finish() }
 
-    <GridLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:columnCount="4"
-        android:rowCount="5">
+        HistoryManager.logActivity(this, "Membuka Kalkulator")
 
-        <Button android:id="@+id/btnClear" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="C" />
-        <Button android:id="@+id/btnBackspace" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="⌫" />
-        <Button android:id="@+id/btnParen" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="()" />
-        <Button android:id="@+id/btnDivide" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="÷" />
+        val numberButtons = listOf(
+            binding.btn0 to "0", binding.btn1 to "1", binding.btn2 to "2",
+            binding.btn3 to "3", binding.btn4 to "4", binding.btn5 to "5",
+            binding.btn6 to "6", binding.btn7 to "7", binding.btn8 to "8",
+            binding.btn9 to "9", binding.btnDot to "."
+        )
+        numberButtons.forEach { (btn, value) ->
+            btn.setOnClickListener { append(value) }
+        }
 
-        <Button android:id="@+id/btn7" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="7" />
-        <Button android:id="@+id/btn8" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="8" />
-        <Button android:id="@+id/btn9" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="9" />
-        <Button android:id="@+id/btnMultiply" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="×" />
+        binding.btnPlus.setOnClickListener { append("+") }
+        binding.btnMinus.setOnClickListener { append("-") }
+        binding.btnMultiply.setOnClickListener { append("×") }
+        binding.btnDivide.setOnClickListener { append("÷") }
+        binding.btnPercent.setOnClickListener { append("%") }
 
-        <Button android:id="@+id/btn4" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="4" />
-        <Button android:id="@+id/btn5" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="5" />
-        <Button android:id="@+id/btn6" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="6" />
-        <Button android:id="@+id/btnMinus" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="−" />
+        binding.btnParen.setOnClickListener {
+            if (openParen > 0 && (expression.lastOrNull()?.isDigit() == true || expression.endsWith(")"))) {
+                append(")")
+                openParen--
+            } else {
+                append("(")
+                openParen++
+            }
+        }
 
-        <Button android:id="@+id/btn1" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="1" />
-        <Button android:id="@+id/btn2" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="2" />
-        <Button android:id="@+id/btn3" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="3" />
-        <Button android:id="@+id/btnPlus" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="+" />
+        binding.btnClear.setOnClickListener {
+            expression = ""
+            openParen = 0
+            updateDisplay()
+        }
 
-        <Button android:id="@+id/btnPercent" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="%" />
-        <Button android:id="@+id/btn0" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="0" />
-        <Button android:id="@+id/btnDot" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="." />
-        <Button android:id="@+id/btnEquals" android:layout_width="0dp" android:layout_height="60dp" android:layout_columnWeight="1" android:text="=" />
+        binding.btnBackspace.setOnClickListener {
+            if (expression.isNotEmpty()) {
+                if (expression.endsWith("(")) openParen--
+                if (expression.endsWith(")")) openParen++
+                expression = expression.dropLast(1)
+                updateDisplay()
+            }
+        }
 
-    </GridLayout>
+        binding.btnEquals.setOnClickListener {
+            val result = evaluate(expression)
+            if (result != null) {
+                binding.tvCalcResult.text = formatResult(result)
+                HistoryManager.logActivity(this, "Menghitung: $expression = ${formatResult(result)}")
+            } else {
+                binding.tvCalcResult.text = "Error"
+            }
+        }
+    }
 
-</LinearLayout>
+    private fun append(value: String) {
+        expression += value
+        updateDisplay()
+    }
+
+    private fun updateDisplay() {
+        binding.tvCalcExpression.text = expression
+        val result = evaluate(expression)
+        if (result != null && expression.isNotEmpty()) {
+            binding.tvCalcResult.text = formatResult(result)
+        }
+    }
+
+    private fun formatResult(value: Double): String {
+        return if (value == value.toLong().toDouble()) value.toLong().to
